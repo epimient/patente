@@ -188,32 +188,4 @@ patente/
 ├── .env               # Variables de entorno (No subir al repo)
 └── README.md          # Documentación
 ```
-
----
-
-## 🌐 Frontend Web Application
-
-A modern React-based frontend has been created to provide a user-friendly interface for the Patent Risk Analysis API.
-
-### Features
-- Beautiful pastel-themed UI with light/dark mode toggle
-- Responsive design for desktop and mobile devices
-- Real-time patent risk visualization
-- Expandable patent details
-- AI-generated patent summaries
-
-### Tech Stack
-- React (Vite)
-- Tailwind CSS
-- Lucide React Icons
-- Axios for API communication
-
-### Setup
-1. Navigate to the frontend directory: `cd frontend`
-2. Install dependencies: `npm install`
-3. Start the development server: `npm run dev`
-4. Access the frontend at `http://localhost:5173`
-
----
-
-*Desarrollado con FastAPI, Groq y Lens.org*
+Autor: Ing. Eduardo Pimienta Leon
