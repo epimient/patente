@@ -83,3 +83,44 @@ Responde SOLO con este JSON:
         }
 
     return result
+
+
+async def generate_search_query(description: str) -> str:
+    """
+    Usa la IA para extraer términos clave y traducirlos al inglés para mejorar la búsqueda.
+    """
+    prompt = f"""Convierte la siguiente descripción de una invención en una consulta de búsqueda técnica optimizada para patentes en LENS.ORG.
+
+## Invención:
+"{description}"
+
+## Instrucciones:
+1. Identifica los conceptos técnicos, componentes y procesos clave.
+2. TRADUCE todo al INGLÉS (el idioma principal de las patentes).
+3. Devuelve únicamente una cadena de texto con las palabras clave más relevantes, separadas por espacios.
+4. No incluyas explicaciones, solo los términos de búsqueda.
+5. Usa terminología técnica precisa.
+
+## Ejemplo:
+Input: "Un sistema de riego automático que usa sensores de humedad y energía solar"
+Output: "automatic irrigation system moisture sensors solar power"
+
+## RESPUESTA (Solo los términos en inglés):"""
+
+    try:
+        response = await client.chat.completions.create(
+            model=MODEL,
+            messages=[
+                {"role": "system", "content": "Eres un experto en patentes que extrae términos técnicos en inglés para búsquedas bibliográficas."},
+                {"role": "user", "content": prompt}
+            ],
+            temperature=0.2,
+        )
+
+        query = response.choices[0].message.content.strip().replace('"', '')
+        return query
+
+    except Exception as e:
+        print(f"AI QUERY GENERATION ERROR: {e}")
+        # Fallback: devolver la descripción original si falla
+        return description

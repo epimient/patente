@@ -22,9 +22,13 @@ router = APIRouter(prefix="/api/v1/patents", tags=["Patentes"])
 async def analyze_patent_risk(request: PatentAnalysisRequest):
     """Analiza el riesgo de conflicto de una invención con patentes existentes."""
     try:
-        # 1. Buscar patentes similares en Lens.org
+        # 1. Generar consulta optimizada en inglés con IA
+        search_query = await ai_service.generate_search_query(request.description)
+        print(f"SEARCH QUERY (EN): {search_query}")
+
+        # 2. Buscar patentes similares en Lens.org
         raw_results = await lens_service.search_patents(
-            query=request.description,
+            query=search_query,
             size=request.num_results,
         )
         patents, total = lens_service.parse_patent_results(raw_results)
